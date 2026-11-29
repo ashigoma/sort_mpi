@@ -49,7 +49,7 @@ double try_merge_sort(int n) {
   int* data = malloc(sizeof(int) * n);
   int* sorted = malloc(sizeof(int) * n);
   int* sorted_final = malloc(sizeof(int) * n);
-  int half_front = half_front;
+  int half_front = n / 2;
   int half_back = n - half_front;
   double t0, t1;
 
