@@ -45,6 +45,7 @@ double try_merge_sort(int n) {
   int myid, numproc;
   MPI_Comm_size(MPI_COMM_WORLD, &numproc);
   MPI_Comm_rank(MPI_COMM_WORLD, &myid);
+  MPI_Status st;
 
   int* data = malloc(sizeof(int) * n);
   int* sorted = malloc(sizeof(int) * n);
@@ -66,7 +67,7 @@ double try_merge_sort(int n) {
   if (myid == 0) {
     MPI_Send(&data[half_front], half_back, MPI_INT, 1, 0, MPI_COMM_WORLD);
   } else if (myid == 1) {
-    MPI_Recv(&data[half_front], half_back, MPI_INT, 0, 0, MPI_COMM_WORLD, NULL);
+    MPI_Recv(&data[half_front], half_back, MPI_INT, 0, 0, MPI_COMM_WORLD, &st);
   }
 
   MPI_Barrier(MPI_COMM_WORLD);
@@ -86,7 +87,7 @@ double try_merge_sort(int n) {
     MPI_Send(&sorted[half_front], half_back, MPI_INT, 0, 0, MPI_COMM_WORLD);
   } else if (myid == 0) {
     MPI_Recv(&sorted[half_front], half_back, MPI_INT, 1, 0, MPI_COMM_WORLD,
-             NULL);
+             &st);
   }
 
   // merge
