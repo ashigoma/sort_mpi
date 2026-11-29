@@ -101,7 +101,7 @@ double try_merge_sort(int n) {
   if (myid == 0) {
     MPI_Send(&sorted_final[half_front], half_back, MPI_INT, 1, 0, MPI_COMM_WORLD);
   } else if (myid == 1) {
-    MPI_Recv(&sorted_final[half_front], half_back, MPI_INT, 0, 0, MPI_COMM_WORLD, NULL);
+    MPI_Recv(&sorted_final[half_front], half_back, MPI_INT, 0, 0, MPI_COMM_WORLD, &st);
   }
 
   MPI_Barrier(MPI_COMM_WORLD);
