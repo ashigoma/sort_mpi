@@ -38,6 +38,8 @@ void merge_sort(int* data, int length, int* sorted) {
     merge_sort(&data[0], l0, s0);
     merge_sort(&data[l0], l1, s1);
     merge(s0, s1, l0, l1, sorted);
+    free(s0);
+    free(s1);
   }
 }
 
@@ -45,7 +47,7 @@ double try_merge_sort(int n) {
   int myid, numproc;
   MPI_Comm_size(MPI_COMM_WORLD, &numproc);
   MPI_Comm_rank(MPI_COMM_WORLD, &myid);
-  MPI_Status st;
+  MPI_Status st; // nullptr回避
 
   int* data = malloc(sizeof(int) * n);
   int* sorted = malloc(sizeof(int) * n);
